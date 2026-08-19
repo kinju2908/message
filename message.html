@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>For You ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #14000b,
+                    #5c0029,
+                    #ff477e
+                );
+
+            color: white;
+            overflow: hidden;
+        }
+
+        .message {
+            width: 90%;
+            max-width: 400px;
+
+            padding: 35px 25px;
+
+            text-align: center;
+
+            background: rgba(255,255,255,.12);
+
+            border: 1px solid rgba(255,255,255,.2);
+
+            border-radius: 30px;
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 20px 60px rgba(0,0,0,.4);
+
+            animation: pop 1.2s ease;
+        }
+
+        @keyframes pop {
+
+            from {
+                opacity: 0;
+                transform: scale(.4);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .heart {
+            font-size: 90px;
+
+            animation:
+                heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        h1 {
+            color: #ff9bbb;
+        }
+
+        #text {
+            margin-top: 20px;
+
+            font-size: 18px;
+
+            line-height: 1.8;
+
+            white-space: pre-line;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="message">
+
+    <div class="heart">
+        ❤️
+    </div>
+
+    <h1>Hey Handsome... 🫣</h1>
+
+    <div id="text"></div>
+
+</div>
+
+
+<script>
+
+const confession = `
+I have something to tell you... ❤️
+
+You are not just someone special to me.
+
+You are the person who makes
+my ordinary days feel extraordinary.
+
+Your smile makes me happy,
+your presence makes everything better,
+and somehow you became
+my favourite person. 🫶
+
+I don't know what the future holds...
+
+But I know one thing:
+
+I want you in my life. ❤️
+
+I LOVE YOU. 💕
+`;
+
+
+let i = 0;
+
+function typeMessage() {
+
+    if (i < confession.length) {
+
+        document.getElementById("text")
+            .textContent += confession.charAt(i);
+
+        i++;
+
+        setTimeout(typeMessage, 45);
+
+    }
+}
+
+typeMessage();
+
+</script>
+
+</body>
+</html>
